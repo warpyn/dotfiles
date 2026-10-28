@@ -157,7 +157,9 @@ function M.git()
     end
 end
 local function get_relative_filepath()
-    return (vim.fn.expand("%:~:.") == "" or vim.bo.buftype ~= "") and "%t" or vim.fn.expand("%:~:.")
+    local bufnr = vim.api.nvim_win_get_buf(vim.g.statusline_winid)
+    local filepath = vim.fn.fnamemodify(vim.api.nvim_buf_get_name(bufnr), ":~:.")
+    return (filepath == "" or vim.bo[bufnr].buftype ~= "") and "%t" or filepath
 end
 function M.active()
     -- handle cases where files are loaded using their absolute path
