@@ -30,6 +30,7 @@ export NVM_DIR="$HOME/.nvm"
 alias v=nvim
 alias gw='git worktree'
 alias cdc='cd ~/chrysalis'
+alias cdh='cd ~/chrysalis/dev/hook'
 alias pkm='cd ~/chrysalis/pkm'
 alias dot='cd ~/chrysalis/sys/dotfiles'
 alias j='jira issue list -a"$(jira me)" --order-by status --reverse'
